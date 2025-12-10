@@ -1,0 +1,57 @@
+#include <stdio.h>
+
+#define ROWS 5
+#define COLS 5
+
+// Flood Fill function
+void floodFill(int grid[ROWS][COLS], int x, int y, int targetColor, int newColor) {
+    if (x < 0 || x >= ROWS || y < 0 || y >= COLS)
+        return;
+    if (grid[x][y] != targetColor)
+        return;
+
+    grid[x][y] = newColor;
+
+    floodFill(grid, x + 1, y, targetColor, newColor); // Down
+    floodFill(grid, x - 1, y, targetColor, newColor); // Up
+    floodFill(grid, x, y + 1, targetColor, newColor); // Right
+    floodFill(grid, x, y - 1, targetColor, newColor); // Left
+}
+
+// Function to print the grid
+void printGrid(int grid[ROWS][COLS]) {
+    for (int i = 0; i < ROWS; i++) {
+        for (int j = 0; j < COLS; j++) {
+            printf("%d ", grid[i][j]);
+        }
+        printf("\n");
+    }
+}
+
+int main() {
+    // Original grid as seen in your screenshot
+    int grid[ROWS][COLS] = {
+        {1, 1, 1, 2, 2},
+        {1, 1, 0, 2, 2},
+        {1, 0, 0, 2, 2},
+        {2, 2, 2, 2, 2},
+        {1, 1, 1, 1, 1}
+    };
+
+    printf("Original Grid:\n");
+    printGrid(grid);
+
+    // Start filling from (2,1), which has value 0
+    int startX = 2, startY = 1;
+    int targetColor = grid[startX][startY];
+    int newColor = 9;
+
+    floodFill(grid, startX, startY, targetColor, newColor);
+
+    printf("\nGrid After Flood Fill:\n");
+    printGrid(grid);
+
+    printf("\n=== Code Execution Successful ===\n");
+
+    return 0;
+}
